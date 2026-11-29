@@ -1,0 +1,367 @@
+{
+ "charts": [
+  {
+   "chart_name": "Open Tickets by Status",
+   "label": "Open Tickets by Status"
+  },
+  {
+   "chart_name": "Open Tickets by SLA",
+   "label": "Open Tickets by SLA"
+  },
+  {
+   "chart_name": "Tickets per Day",
+   "label": "Tickets per Day"
+  },
+  {
+   "chart_name": "Tickets by Category",
+   "label": "Tickets by Category"
+  }
+ ],
+ "content": "[{\"id\": \"sdp0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Service Desk at a Glance</b></span>\", \"col\": 12}}, {\"id\": \"sdp0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Tickets\", \"col\": 3}}, {\"id\": \"sdp0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unassigned Tickets\", \"col\": 3}}, {\"id\": \"sdp0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SLA Breached\", \"col\": 3}}, {\"id\": \"sdp0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SLA At Risk\", \"col\": 3}}, {\"id\": \"sdp0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Visits Today\", \"col\": 3}}, {\"id\": \"sdp0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Resolved This Week\", \"col\": 3}}, {\"id\": \"sdp0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active AMC Contracts\", \"col\": 3}}, {\"id\": \"sdp0000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"AMC Ending This Month\", \"col\": 3}}, {\"id\": \"sdp0000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sdp0000010\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Open Tickets by Status\", \"col\": 6}}, {\"id\": \"sdp0000011\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Open Tickets by SLA\", \"col\": 6}}, {\"id\": \"sdp0000012\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Tickets per Day\", \"col\": 8}}, {\"id\": \"sdp0000013\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Tickets by Category\", \"col\": 4}}, {\"id\": \"sdp0000014\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sdp0000015\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"sdp0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dispatch Board\", \"col\": 4}}, {\"id\": \"sdp0000017\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Open Tickets\", \"col\": 4}}, {\"id\": \"sdp0000018\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Visits\", \"col\": 4}}, {\"id\": \"sdp0000019\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AMC Contracts\", \"col\": 4}}, {\"id\": \"sdp0000020\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"SLA Compliance\", \"col\": 4}}, {\"id\": \"sdp0000021\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"AMC Renewals\", \"col\": 4}}, {\"id\": \"sdp0000022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sdp0000023\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"sdp0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Tickets\", \"col\": 4}}, {\"id\": \"sdp0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Field Service\", \"col\": 4}}, {\"id\": \"sdp0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Contracts and Assets\", \"col\": 4}}, {\"id\": \"sdp0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"sdp0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-11-02 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "list",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "ServiceDesk Pro",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Tickets",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Ticket",
+   "link_count": 0,
+   "link_to": "Service Ticket",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Feedback",
+   "link_count": 0,
+   "link_to": "Service Feedback",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dispatch Board",
+   "link_count": 0,
+   "link_to": "service-dispatch-board",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Field Service",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Visit",
+   "link_count": 0,
+   "link_to": "Service Visit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Field Technician",
+   "link_count": 0,
+   "link_to": "Field Technician",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Checklist",
+   "link_count": 0,
+   "link_to": "Service Checklist",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Contracts and Assets",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Installed Asset",
+   "link_count": 0,
+   "link_to": "Installed Asset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "AMC Contract",
+   "link_count": 0,
+   "link_to": "AMC Contract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Desk Settings",
+   "link_count": 0,
+   "link_to": "Service Desk Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service SLA Policy",
+   "link_count": 0,
+   "link_to": "Service SLA Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ticket Category",
+   "link_count": 0,
+   "link_to": "Ticket Category",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Service Skill",
+   "link_count": 0,
+   "link_to": "Service Skill",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Service SLA Compliance",
+   "link_count": 0,
+   "link_to": "Service SLA Compliance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Service Ticket Analysis",
+   "link_count": 0,
+   "link_to": "Service Ticket Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Technician Performance",
+   "link_count": 0,
+   "link_to": "Technician Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "AMC Renewals",
+   "link_count": 0,
+   "link_to": "AMC Renewals",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "AMC Profitability",
+   "link_count": 0,
+   "link_to": "AMC Profitability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Spare Parts Consumption",
+   "link_count": 0,
+   "link_to": "Spare Parts Consumption",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Service Tickets",
+ "name": "ServiceDesk Pro",
+ "number_cards": [
+  {
+   "label": "Open Tickets",
+   "number_card_name": "Open Tickets"
+  },
+  {
+   "label": "Unassigned Tickets",
+   "number_card_name": "Unassigned Tickets"
+  },
+  {
+   "label": "SLA Breached",
+   "number_card_name": "SLA Breached"
+  },
+  {
+   "label": "SLA At Risk",
+   "number_card_name": "SLA At Risk"
+  },
+  {
+   "label": "Visits Today",
+   "number_card_name": "Visits Today"
+  },
+  {
+   "label": "Resolved This Week",
+   "number_card_name": "Resolved This Week"
+  },
+  {
+   "label": "Active AMC Contracts",
+   "number_card_name": "Active AMC Contracts"
+  },
+  {
+   "label": "AMC Ending This Month",
+   "number_card_name": "AMC Ending This Month"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Service Manager"
+  },
+  {
+   "role": "Service Dispatcher"
+  },
+  {
+   "role": "Service Technician"
+  }
+ ],
+ "sequence_id": 13.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Dispatch Board",
+   "link_to": "service-dispatch-board",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Open Tickets",
+   "link_to": "Service Ticket",
+   "stats_filter": "{\"status\": [\"in\", [\"Open\", \"Assigned\", \"In Progress\", \"Waiting on Customer\"]]}",
+   "type": "DocType"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "List",
+   "label": "Visits",
+   "link_to": "Service Visit",
+   "stats_filter": "{\"status\": \"Scheduled\"}",
+   "type": "DocType"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "List",
+   "label": "AMC Contracts",
+   "link_to": "AMC Contract",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "SLA Compliance",
+   "link_to": "Service SLA Compliance",
+   "stats_filter": "",
+   "type": "Report"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "AMC Renewals",
+   "link_to": "AMC Renewals",
+   "stats_filter": "",
+   "type": "Report"
+  }
+ ],
+ "title": "ServiceDesk Pro"
+}

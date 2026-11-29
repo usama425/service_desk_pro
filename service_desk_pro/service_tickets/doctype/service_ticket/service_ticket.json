@@ -1,0 +1,532 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-02 10:00:00.000000",
+ "default_print_format": "ServiceDesk Ticket Summary",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "subject",
+  "customer",
+  "customer_name",
+  "contact",
+  "contact_email",
+  "contact_phone",
+  "column_break_1",
+  "status",
+  "priority",
+  "category",
+  "raised_via",
+  "column_break_2",
+  "opened_on",
+  "installed_asset",
+  "item_name",
+  "territory",
+  "address",
+  "section_break_3",
+  "description",
+  "section_break_4",
+  "assigned_technician",
+  "technician_name",
+  "column_break_5",
+  "assigned_on",
+  "assignment_note",
+  "section_break_6",
+  "coverage",
+  "amc_contract",
+  "column_break_7",
+  "is_chargeable",
+  "section_break_8",
+  "sla_policy",
+  "sla_status",
+  "sla_used_percent",
+  "column_break_9",
+  "response_by",
+  "first_responded_on",
+  "response_sla_met",
+  "column_break_10",
+  "resolution_by",
+  "resolved_on",
+  "resolution_sla_met",
+  "column_break_11",
+  "paused_hours",
+  "on_hold_since",
+  "escalation_level",
+  "section_break_12",
+  "escalations",
+  "section_break_13",
+  "resolution_details",
+  "root_cause",
+  "column_break_14",
+  "visit_count",
+  "first_time_fix",
+  "closed_on",
+  "feedback_rating",
+  "cancellation_reason"
+ ],
+ "fields": [
+  {
+   "default": "TKT-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "TKT-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Subject",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "customer.customer_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contact",
+   "fieldtype": "Link",
+   "label": "Contact",
+   "options": "Contact"
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "contact_phone",
+   "fieldtype": "Data",
+   "label": "Contact Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Open\nAssigned\nIn Progress\nWaiting on Customer\nResolved\nClosed\nCancelled"
+  },
+  {
+   "description": "Leave empty to use the category's default priority.",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "\nLow\nMedium\nHigh\nCritical"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Category",
+   "options": "Ticket Category"
+  },
+  {
+   "default": "Phone",
+   "fieldname": "raised_via",
+   "fieldtype": "Select",
+   "label": "Raised Via",
+   "options": "Phone\nEmail\nPortal\nWalk-in\nAMC\nInternal"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "now",
+   "fieldname": "opened_on",
+   "fieldtype": "Datetime",
+   "label": "Opened On",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "installed_asset",
+   "fieldtype": "Link",
+   "label": "Installed Asset",
+   "options": "Installed Asset"
+  },
+  {
+   "fetch_from": "installed_asset.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Equipment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Territory",
+   "options": "Territory"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Link",
+   "label": "Site Address",
+   "options": "Address"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Problem"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Assignment"
+  },
+  {
+   "fieldname": "assigned_technician",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Technician",
+   "options": "Field Technician"
+  },
+  {
+   "fetch_from": "assigned_technician.technician_name",
+   "fieldname": "technician_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Technician Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assigned_on",
+   "fieldtype": "Datetime",
+   "label": "Assigned On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "assignment_note",
+   "fieldtype": "Small Text",
+   "label": "Why This Technician",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Coverage"
+  },
+  {
+   "default": "Chargeable",
+   "fieldname": "coverage",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Coverage",
+   "no_copy": 1,
+   "options": "Chargeable\nWarranty\nAMC",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amc_contract",
+   "fieldtype": "Link",
+   "label": "AMC Contract",
+   "no_copy": 1,
+   "options": "AMC Contract",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_chargeable",
+   "fieldtype": "Check",
+   "label": "Chargeable",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "SLA"
+  },
+  {
+   "fieldname": "sla_policy",
+   "fieldtype": "Link",
+   "label": "SLA Policy",
+   "options": "Service SLA Policy"
+  },
+  {
+   "default": "On Track",
+   "fieldname": "sla_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "SLA Status",
+   "no_copy": 1,
+   "options": "On Track\nAt Risk\nBreached\nPaused\nMet",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sla_used_percent",
+   "fieldtype": "Percent",
+   "label": "SLA Time Used",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "response_by",
+   "fieldtype": "Datetime",
+   "label": "Respond By",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_responded_on",
+   "fieldtype": "Datetime",
+   "label": "First Response",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "response_sla_met",
+   "fieldtype": "Check",
+   "label": "Response On Time",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resolution_by",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Resolve By",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_on",
+   "fieldtype": "Datetime",
+   "label": "Resolved On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolution_sla_met",
+   "fieldtype": "Check",
+   "label": "Resolved On Time",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paused_hours",
+   "fieldtype": "Float",
+   "label": "Time Paused (Hours)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "on_hold_since",
+   "fieldtype": "Datetime",
+   "label": "On Hold Since",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "escalation_level",
+   "fieldtype": "Int",
+   "label": "Escalation Level",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Escalations"
+  },
+  {
+   "fieldname": "escalations",
+   "fieldtype": "Table",
+   "label": "Escalations",
+   "no_copy": 1,
+   "options": "Service Ticket Escalation",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "resolution_details",
+   "fieldtype": "Text Editor",
+   "label": "Resolution"
+  },
+  {
+   "fieldname": "root_cause",
+   "fieldtype": "Select",
+   "label": "Root Cause",
+   "options": "\nHardware Failure\nWear and Tear\nUser Error\nPower / Environment\nSoftware\nInstallation\nOther"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "visit_count",
+   "fieldtype": "Int",
+   "label": "Visits",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_time_fix",
+   "fieldtype": "Check",
+   "label": "Fixed on First Visit",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Datetime",
+   "label": "Closed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "feedback_rating",
+   "fieldtype": "Rating",
+   "label": "Customer Rating",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.status=='Cancelled'",
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Cancellation Reason",
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Service Tickets",
+ "name": "Service Ticket",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Dispatcher",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Technician",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 0,
+   "role": "Customer",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "customer_name,subject,status",
+ "show_name_in_global_search": 1,
+ "show_title_field_in_link": 0,
+ "sort_field": "opened_on",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "subject",
+ "track_changes": 1
+}

@@ -1,0 +1,17 @@
+<div style="font-family: Arial, Helvetica, sans-serif; color: #1f2933; max-width: 580px;">
+	<p>{{ _("Hello,") }}</p>
+	{% if event == "created" %}
+	<p>{{ _("We have received your service request <b>{0}</b>: {1}.").format(ticket.name, ticket.subject) }}</p>
+	{% if ticket.resolution_by %}<p>{{ _("Our target is to resolve it by <b>{0}</b>.").format(frappe.format(ticket.resolution_by, {"fieldtype": "Datetime"})) }}</p>{% endif %}
+	{% if ticket.technician_name %}<p>{{ _("{0} will be handling it.").format(ticket.technician_name) }}</p>{% endif %}
+	{% elif event == "Waiting on Customer" %}
+	<p>{{ _("We need some information from you to continue with <b>{0}</b>. Please reply in the portal.").format(ticket.name) }}</p>
+	{% elif event == "Resolved" %}
+	<p>{{ _("Good news: your request <b>{0}</b> ({1}) has been resolved.").format(ticket.name, ticket.subject) }}</p>
+	{% if ask_feedback %}<p>{{ _("Please take a moment to rate our service. It helps us improve.") }}</p>{% endif %}
+	{% elif event == "Cancelled" %}
+	<p>{{ _("Your request <b>{0}</b> has been cancelled: {1}").format(ticket.name, ticket.cancellation_reason or "") }}</p>
+	{% endif %}
+	<p><a href="{{ portal_link }}" style="background: #0f766e; color: #fff; padding: 8px 14px; border-radius: 6px; text-decoration: none;">{{ _("Rate the service") if ask_feedback else _("View your request") }}</a></p>
+	<p style="color: #64748b; font-size: 12px;">{{ _("Reference {0}").format(ticket.name) }}</p>
+</div>

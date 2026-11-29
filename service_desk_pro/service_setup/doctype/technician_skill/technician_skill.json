@@ -1,0 +1,43 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "skill",
+  "proficiency"
+ ],
+ "fields": [
+  {
+   "columns": 5,
+   "fieldname": "skill",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Skill",
+   "options": "Service Skill",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "default": "3",
+   "fieldname": "proficiency",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Proficiency (1-5)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Service Setup",
+ "name": "Technician Skill",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

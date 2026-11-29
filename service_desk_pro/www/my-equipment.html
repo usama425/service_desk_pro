@@ -1,0 +1,53 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="sdp-page">
+	<h1>{{ _("My Equipment") }}</h1>
+
+	{% if contracts %}
+	<div class="sdp-card">
+		<h4>{{ _("Maintenance Contracts") }}</h4>
+		{% for c in contracts %}
+		<div class="sdp-row">
+			<span><b>{{ c.name }}</b> · {{ _(c.contract_type) }} · {{ frappe.format(c.start_date, {"fieldtype": "Date"}) }} – {{ frappe.format(c.end_date, {"fieldtype": "Date"}) }}
+				{% if c.days_left <= 30 %}<span class="sdp-pill sdp-pill--waiting-on-customer">{{ _("ends in {0} days").format(c.days_left) }}</span>{% endif %}</span>
+			<a href="{{ c.pdf }}" target="_blank" rel="noopener">{{ _("Contract (PDF)") }}</a>
+		</div>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	{% if upcoming %}
+	<div class="sdp-card">
+		<h4>{{ _("Upcoming Engineer Visits") }}</h4>
+		{% for v in upcoming %}
+		<div class="sdp-row"><span>{{ frappe.format(v.scheduled_date, {"fieldtype": "Date"}) }}{% if v.scheduled_time %} {{ (v.scheduled_time|string)[:5] }}{% endif %} · {{ _(v.visit_type) }}{% if v.item_name %} · {{ v.item_name }}{% endif %}</span><span>{{ v.technician_name }}</span></div>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	<div class="sdp-assets">
+	{% for a in assets %}
+		<div class="sdp-card sdp-asset">
+			<div class="sdp-ticket__top">
+				<b>{{ a.item_name }}</b>
+				<span class="sdp-pill sdp-pill--cov-{{ a.coverage|lower|replace(' ', '-') }}">{{ _(a.coverage) }}</span>
+			</div>
+			<div class="sdp-muted">{% if a.serial_number %}{{ _("Serial") }} {{ a.serial_number }} · {% endif %}{{ _(a.status) }}{% if a.location_notes %} · {{ a.location_notes }}{% endif %}</div>
+			<dl class="sdp-facts">
+				{% if a.coverage == "AMC" %}<div><dt>{{ _("AMC until") }}</dt><dd>{{ frappe.format(a.amc_end_date, {"fieldtype": "Date"}) }}</dd></div>{% endif %}
+				{% if a.warranty_expiry %}<div><dt>{{ _("Warranty") }}</dt><dd>{% if a.warranty_days >= 0 %}{{ _("until {0}").format(frappe.format(a.warranty_expiry, {"fieldtype": "Date"})) }}{% else %}{{ _("expired") }}{% endif %}</dd></div>{% endif %}
+				<div><dt>{{ _("Last service") }}</dt><dd>{{ frappe.format(a.last_service_date, {"fieldtype": "Date"}) if a.last_service_date else "-" }}</dd></div>
+				<div><dt>{{ _("Next preventive visit") }}</dt><dd>{{ frappe.format(a.next_preventive_date, {"fieldtype": "Date"}) if a.next_preventive_date else "-" }}</dd></div>
+			</dl>
+			<div class="sdp-asset__actions">
+				{% if a.open_tickets %}<a href="/service-requests">{{ _("{0} open request(s)").format(a.open_tickets) }}</a>{% endif %}
+				{% if settings.allow_portal_tickets and a.status != "Decommissioned" %}<a class="btn btn-default btn-sm" href="/service-requests?asset={{ a.name | urlencode }}">{{ _("Report a problem") }}</a>{% endif %}
+			</div>
+		</div>
+	{% else %}
+		<div class="sdp-card sdp-muted">{{ _("No equipment registered yet.") }}</div>
+	{% endfor %}
+	</div>
+</div>
+{% endblock %}

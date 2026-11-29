@@ -1,0 +1,354 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "company",
+  "cost_center",
+  "column_break_2",
+  "default_warehouse",
+  "selling_price_list",
+  "section_break_3",
+  "labour_item",
+  "amc_item",
+  "column_break_4",
+  "labour_rate",
+  "callout_charge",
+  "labour_cost_per_hour",
+  "column_break_5",
+  "taxes_and_charges",
+  "auto_submit_invoices",
+  "section_break_6",
+  "default_sla_policy",
+  "at_risk_percent",
+  "column_break_7",
+  "business_hours_start",
+  "business_hours_end",
+  "column_break_8",
+  "working_days",
+  "holiday_list",
+  "section_break_9",
+  "auto_assign",
+  "assignment_strategy",
+  "column_break_10",
+  "default_max_open_tickets",
+  "auto_close_days",
+  "section_break_11",
+  "visit_lead_days",
+  "amc_invoice_days_before",
+  "column_break_12",
+  "renewal_alert_days",
+  "service_manager_email",
+  "section_break_13",
+  "allow_portal_tickets",
+  "request_feedback",
+  "column_break_14",
+  "notify_customer"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Company"
+  },
+  {
+   "description": "Invoices and stock issues are posted in this company.",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Spare parts are issued from the technician's own (van) warehouse, or from this one.",
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Spares Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "description": "Rates for chargeable spare parts.",
+   "fieldname": "selling_price_list",
+   "fieldtype": "Link",
+   "label": "Selling Price List",
+   "options": "Price List"
+  },
+  {
+   "description": "Use <b>Create Default Items</b> to set up the service items automatically.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "labour_item",
+   "fieldtype": "Link",
+   "label": "Labour Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "amc_item",
+   "fieldtype": "Link",
+   "label": "AMC Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Charged on chargeable visits.",
+   "fieldname": "labour_rate",
+   "fieldtype": "Currency",
+   "label": "Labour Rate (per Hour)"
+  },
+  {
+   "description": "Fixed visit charge on chargeable breakdown visits.",
+   "fieldname": "callout_charge",
+   "fieldtype": "Currency",
+   "label": "Call-out Charge"
+  },
+  {
+   "description": "Used for AMC profitability.",
+   "fieldname": "labour_cost_per_hour",
+   "fieldtype": "Currency",
+   "label": "Internal Labour Cost (per Hour)"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "taxes_and_charges",
+   "fieldtype": "Link",
+   "label": "Sales Taxes Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_submit_invoices",
+   "fieldtype": "Check",
+   "label": "Submit Invoices Automatically"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "SLA"
+  },
+  {
+   "fieldname": "default_sla_policy",
+   "fieldtype": "Link",
+   "label": "Default SLA Policy",
+   "options": "Service SLA Policy"
+  },
+  {
+   "default": "75",
+   "fieldname": "at_risk_percent",
+   "fieldtype": "Percent",
+   "label": "At Risk When This Much Time Is Used"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "09:00:00",
+   "fieldname": "business_hours_start",
+   "fieldtype": "Time",
+   "label": "Business Hours Start"
+  },
+  {
+   "default": "18:00:00",
+   "fieldname": "business_hours_end",
+   "fieldtype": "Time",
+   "label": "Business Hours End"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Monday\nTuesday\nWednesday\nThursday\nFriday",
+   "description": "One day per line.",
+   "fieldname": "working_days",
+   "fieldtype": "Small Text",
+   "label": "Working Days"
+  },
+  {
+   "description": "Holidays are skipped by business-hours SLAs. Defaults to the company's holiday list.",
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Assignment"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_assign",
+   "fieldtype": "Check",
+   "label": "Assign Technicians Automatically"
+  },
+  {
+   "default": "Best Match",
+   "description": "Best Match weighs skill level, territory and workload. All strategies only consider active technicians with the required skill who cover the territory.",
+   "fieldname": "assignment_strategy",
+   "fieldtype": "Select",
+   "label": "Assignment Strategy",
+   "options": "Best Match\nLeast Busy\nRound Robin"
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "8",
+   "fieldname": "default_max_open_tickets",
+   "fieldtype": "Int",
+   "label": "Max Open Tickets per Technician"
+  },
+  {
+   "default": "3",
+   "fieldname": "auto_close_days",
+   "fieldtype": "Int",
+   "label": "Close Resolved Tickets After (Days)"
+  },
+  {
+   "fieldname": "section_break_11",
+   "fieldtype": "Section Break",
+   "label": "AMC"
+  },
+  {
+   "default": "7",
+   "fieldname": "visit_lead_days",
+   "fieldtype": "Int",
+   "label": "Create Preventive Visits (Days Ahead)"
+  },
+  {
+   "default": "7",
+   "fieldname": "amc_invoice_days_before",
+   "fieldtype": "Int",
+   "label": "Raise AMC Invoices (Days Before Due)"
+  },
+  {
+   "fieldname": "column_break_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "renewal_alert_days",
+   "fieldtype": "Int",
+   "label": "Renewal Reminder (Days Before End)"
+  },
+  {
+   "fieldname": "service_manager_email",
+   "fieldtype": "Data",
+   "label": "Service Manager Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Customer Portal"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_portal_tickets",
+   "fieldtype": "Check",
+   "label": "Customers Can Raise Tickets in the Portal"
+  },
+  {
+   "default": "1",
+   "fieldname": "request_feedback",
+   "fieldtype": "Check",
+   "label": "Ask for Feedback When a Ticket Is Resolved"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_customer",
+   "fieldtype": "Check",
+   "label": "Email Customers on Ticket Updates"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Service Setup",
+ "name": "Service Desk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Dispatcher",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Service Technician",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

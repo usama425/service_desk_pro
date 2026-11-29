@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "level",
+  "trigger_percent",
+  "notify_role",
+  "notify_user",
+  "column_break_1",
+  "notify_technician",
+  "notify_supervisor",
+  "reassign",
+  "raise_priority"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "fieldname": "level",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Level",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "trigger_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "When This Much Resolution Time Is Used",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "notify_role",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Notify Role",
+   "options": "Role"
+  },
+  {
+   "columns": 2,
+   "fieldname": "notify_user",
+   "fieldtype": "Link",
+   "label": "Notify User",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_technician",
+   "fieldtype": "Check",
+   "label": "Notify Assigned Technician"
+  },
+  {
+   "fieldname": "notify_supervisor",
+   "fieldtype": "Check",
+   "label": "Notify Technician's Supervisor"
+  },
+  {
+   "fieldname": "reassign",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Reassign to the Next Best Technician"
+  },
+  {
+   "fieldname": "raise_priority",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Raise Priority One Step"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Service Setup",
+ "name": "SLA Escalation Level",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

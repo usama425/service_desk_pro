@@ -1,0 +1,52 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-02 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "priority",
+  "response_hours",
+  "resolution_hours"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "response_hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Respond Within (Hours)",
+   "reqd": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "resolution_hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Resolve Within (Hours)",
+   "reqd": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Service Setup",
+ "name": "SLA Priority Target",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

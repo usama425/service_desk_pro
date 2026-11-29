@@ -1,0 +1,47 @@
+{
+ "app": "service_desk_pro",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "headset",
+   "link_to": "Service Tickets",
+   "link_type": "Sidebar",
+   "title": "Tickets"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "file-check",
+   "link_to": "Service Contracts",
+   "link_type": "Sidebar",
+   "title": "Contracts"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "wrench",
+   "link_to": "Field Service",
+   "link_type": "Sidebar",
+   "title": "Field Service"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "settings",
+   "link_to": "Service Setup",
+   "link_type": "Sidebar",
+   "title": "Setup"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "service_desk_pro",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

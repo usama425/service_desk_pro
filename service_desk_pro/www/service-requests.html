@@ -1,0 +1,91 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="sdp-page">
+	<div class="sdp-head">
+		<h1>{{ _("Service Requests") }}</h1>
+		{% if settings.allow_portal_tickets %}<button class="btn btn-primary" id="sdp-new-toggle">+ {{ _("New Request") }}</button>{% endif %}
+	</div>
+
+	{% if settings.allow_portal_tickets %}
+	<form id="sdp-new-form" class="sdp-card sdp-form" style="{{ '' if preselect_asset else 'display:none' }}">
+		<h4>{{ _("Tell us what is wrong") }}</h4>
+		<div class="sdp-grid">
+			<label>{{ _("Equipment") }}
+				<select name="installed_asset" class="form-control">
+					<option value="">{{ _("Not specific to one unit") }}</option>
+					{% for a in assets %}
+					<option value="{{ a.name }}" {{ 'selected' if a.name == preselect_asset else '' }}>{{ a.item_name }}{% if a.serial_number %} · {{ a.serial_number }}{% endif %}</option>
+					{% endfor %}
+				</select></label>
+			<label>{{ _("Type of problem") }}
+				<select name="category" class="form-control">
+					<option value="">{{ _("Not sure") }}</option>
+					{% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+				</select></label>
+			<label>{{ _("How urgent is it?") }}
+				<select name="priority" class="form-control">
+					<option value="">{{ _("Normal") }}</option>
+					<option value="High">{{ _("High - affects our work") }}</option>
+					<option value="Critical">{{ _("Critical - operations stopped") }}</option>
+					<option value="Low">{{ _("Low - when convenient") }}</option>
+				</select></label>
+		</div>
+		<label>{{ _("Subject") }} *<input name="subject" class="form-control" required maxlength="140"></label>
+		<label>{{ _("Description") }} *<textarea name="description" class="form-control" rows="4" required maxlength="5000"
+			placeholder="{{ _('What happened, since when, any error messages…') }}"></textarea></label>
+		<button type="submit" class="btn btn-primary mt-2">{{ _("Submit Request") }}</button>
+	</form>
+	{% endif %}
+
+	<div class="sdp-tabs">
+		<a class="{{ 'active' if status_filter == 'open' else '' }}" href="?status=open">{{ _("Open") }}</a>
+		<a class="{{ 'active' if status_filter == 'all' else '' }}" href="?status=all">{{ _("All") }}</a>
+	</div>
+
+	{% for t in tickets %}
+	<a class="sdp-card sdp-ticket" href="/service-request?ticket={{ t.name | urlencode }}">
+		<div class="sdp-ticket__top">
+			<b>{{ t.subject }}</b>
+			<span class="sdp-pill sdp-pill--{{ t.status|lower|replace(' ', '-') }}">{{ _(t.status) }}</span>
+		</div>
+		<div class="sdp-muted">
+			{{ t.name }} · {{ frappe.format(t.opened_on, {"fieldtype": "Datetime"}) }}
+			{% if t.item_name %} · {{ t.item_name }}{% endif %}
+			{% if t.technician_name %} · {{ _("Engineer") }}: {{ t.technician_name }}{% endif %}
+		</div>
+		{% if t.status not in ("Resolved", "Closed", "Cancelled") and t.resolution_by %}
+		<div class="sdp-muted">{{ _("Target resolution") }}: <b>{{ frappe.format(t.resolution_by, {"fieldtype": "Datetime"}) }}</b></div>
+		{% endif %}
+	</a>
+	{% else %}
+	<div class="sdp-card sdp-muted">{{ _("No service requests yet.") }}</div>
+	{% endfor %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const toggle = document.getElementById("sdp-new-toggle");
+	const form = document.getElementById("sdp-new-form");
+	if (!form) return;
+	toggle && toggle.addEventListener("click", () => (form.style.display = form.style.display === "none" ? "block" : "none"));
+	form.addEventListener("submit", (e) => {
+		e.preventDefault();
+		const button = form.querySelector("button[type=submit]");
+		button.disabled = true;
+		frappe.call({
+			method: "service_desk_pro.api.create_service_request",
+			args: Object.fromEntries(new FormData(form).entries()),
+			callback(r) {
+				if (r.message) window.location.href = "/service-request?ticket=" + encodeURIComponent(r.message.name) + "&new=1";
+			},
+			always() {
+				button.disabled = false;
+			},
+		});
+	});
+})();
+</script>
+{% endblock %}

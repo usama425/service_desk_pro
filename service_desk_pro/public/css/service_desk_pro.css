@@ -1,0 +1,35 @@
+/* ServiceDesk Pro desk styles */
+.sdp-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 4px 0; }
+.sdp-summary__item { border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 8px 12px; background: var(--card-bg); }
+.sdp-summary__item .label { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.sdp-summary__item .value { font-size: var(--text-lg); font-weight: 600; }
+.sdp-summary__item.red .value { color: var(--red-600); }
+.sdp-summary__item.orange .value { color: var(--orange-600); }
+.sdp-summary__item.green .value { color: var(--green-600); }
+.sdp-suggestion { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); margin-bottom: 6px; }
+.sdp-suggestion .why { font-size: var(--text-sm); color: var(--text-muted); }
+
+/* dispatch board */
+.sdp-board-counts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.sdp-board { display: grid; grid-template-columns: 320px 1fr; gap: 12px; align-items: start; }
+.sdp-lane { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 10px; }
+.sdp-lane h5 { margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; font-size: var(--text-md); }
+.sdp-lanes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.sdp-card-ticket { border: 1px solid var(--border-color); border-left: 4px solid var(--gray-400); border-radius: var(--border-radius); padding: 8px 10px; margin-bottom: 8px; background: var(--fg-color); cursor: pointer; }
+.sdp-card-ticket:hover { box-shadow: var(--shadow-sm); }
+.sdp-card-ticket.p-critical { border-left-color: var(--red-500); }
+.sdp-card-ticket.p-high { border-left-color: var(--orange-500); }
+.sdp-card-ticket.p-medium { border-left-color: var(--blue-500); }
+.sdp-card-ticket .t { font-weight: 600; display: block; }
+.sdp-card-ticket .m { font-size: var(--text-sm); color: var(--text-muted); }
+.sdp-card-ticket .sla { font-size: var(--text-xs); font-weight: 600; }
+.sdp-card-ticket .sla.breached { color: var(--red-600); }
+.sdp-card-ticket .sla.at-risk { color: var(--orange-600); }
+.sdp-card-ticket .sla.on-track { color: var(--green-600); }
+.sdp-load { height: 6px; background: var(--gray-200); border-radius: 3px; overflow: hidden; margin: 4px 0 8px; }
+.sdp-load > span { display: block; height: 100%; background: var(--green-500); }
+.sdp-load.busy > span { background: var(--orange-500); }
+.sdp-load.full > span { background: var(--red-500); }
+.sdp-visit { font-size: var(--text-sm); padding: 4px 0; border-top: 1px dashed var(--border-color); }
+.sdp-empty { color: var(--text-muted); font-size: var(--text-sm); padding: 8px 0; }
+@media (max-width: 900px) { .sdp-board { grid-template-columns: 1fr; } }

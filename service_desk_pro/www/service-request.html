@@ -1,0 +1,123 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="sdp-page">
+	<a href="/service-requests" class="sdp-back">‹ {{ _("All requests") }}</a>
+	{% if is_new %}<div class="sdp-card sdp-card--success">{{ _("Thank you. Your request {0} was received.").format(ticket.name) }}{% if ticket.technician_name %} {{ _("{0} will handle it.").format(ticket.technician_name) }}{% endif %}</div>{% endif %}
+	<div class="sdp-head">
+		<div>
+			<h1>{{ ticket.subject }}</h1>
+			<div class="sdp-muted">{{ ticket.name }} · {{ _("Opened") }} {{ frappe.format(ticket.opened_on, {"fieldtype": "Datetime"}) }}{% if ticket.item_name %} · {{ ticket.item_name }}{% endif %}</div>
+		</div>
+		<span class="sdp-pill sdp-pill--{{ ticket.status|lower|replace(' ', '-') }}">{{ _(ticket.status) }}</span>
+	</div>
+
+	{% if ticket.status != "Cancelled" %}
+	{% set reached = steps.index(ticket.status) if ticket.status in steps else (2 if ticket.status == "Waiting on Customer" else 0) %}
+	<div class="sdp-steps">
+		{% for s in steps %}<div class="sdp-step {{ 'sdp-step--done' if loop.index0 <= reached else '' }}">{{ _(s) }}</div>{% endfor %}
+	</div>
+	{% endif %}
+
+	<div class="sdp-stats">
+		<div class="sdp-stat"><b>{{ ticket.technician_name or _("Being assigned") }}</b><span>{{ _("Engineer") }}</span></div>
+		<div class="sdp-stat"><b>{{ _(ticket.priority) }}</b><span>{{ _("Priority") }}</span></div>
+		<div class="sdp-stat"><b>{{ _(ticket.coverage) }}</b><span>{{ _("Coverage") }}</span></div>
+		{% if ticket.resolved_on %}
+		<div class="sdp-stat"><b>{{ frappe.format(ticket.resolved_on, {"fieldtype": "Datetime"}) }}</b><span>{{ _("Resolved") }}</span></div>
+		{% elif ticket.resolution_by %}
+		<div class="sdp-stat"><b>{{ frappe.format(ticket.resolution_by, {"fieldtype": "Datetime"}) }}</b><span>{{ _("Target resolution") }}</span></div>
+		{% endif %}
+	</div>
+
+	{% if ticket.status == "Waiting on Customer" %}
+	<div class="sdp-card sdp-card--warning">{{ _("We are waiting for information from you. Please reply below.") }}</div>
+	{% endif %}
+
+	<div class="sdp-card"><h4>{{ _("Problem") }}</h4>{{ ticket.description or "" }}</div>
+	{% if ticket.resolution_details and ticket.status in ("Resolved", "Closed") %}
+	<div class="sdp-card"><h4>{{ _("Resolution") }}</h4>{{ ticket.resolution_details }}</div>
+	{% endif %}
+
+	{% if visits %}
+	<div class="sdp-card">
+		<h4>{{ _("Engineer Visits") }}</h4>
+		{% for v in visits %}
+		<div class="sdp-row">
+			<span>{{ frappe.format(v.scheduled_date, {"fieldtype": "Date"}) }}{% if v.scheduled_time %} {{ (v.scheduled_time|string)[:5] }}{% endif %} · {{ v.technician_name }}</span>
+			<span>{{ _(v.status) }}{% if v.pdf %} · <a href="{{ v.pdf }}" target="_blank" rel="noopener">{{ _("Visit report") }}</a>{% endif %}</span>
+		</div>
+		{% endfor %}
+	</div>
+	{% endif %}
+
+	<div class="sdp-card">
+		<h4>{{ _("Messages") }}</h4>
+		{% for m in messages %}
+		<div class="sdp-comment {{ 'sdp-comment--us' if m.sent_or_received == 'Sent' else '' }}">
+			<div class="sdp-muted">{{ m.sender_full_name or m.sender }} · {{ frappe.format(m.creation, {"fieldtype": "Datetime"}) }}</div>{{ m.content }}
+		</div>
+		{% else %}<p class="sdp-muted">{{ _("No messages yet.") }}</p>{% endfor %}
+		{% if ticket.status not in ("Closed", "Cancelled") %}
+		<form id="sdp-reply" class="sdp-form">
+			<textarea name="message" class="form-control" rows="3" required maxlength="3000" placeholder="{{ _('Write a reply…') }}"></textarea>
+			<button class="btn btn-default mt-2" type="submit">{{ _("Send") }}</button>
+		</form>
+		{% endif %}
+	</div>
+
+	{% if can_rate %}
+	<form id="sdp-feedback" class="sdp-card sdp-form">
+		<h4>{{ _("How did we do?") }}</h4>
+		<div class="sdp-stars" role="radiogroup">
+			{% for i in range(1, 6) %}<button type="button" data-value="{{ i }}" aria-label="{{ i }}">★</button>{% endfor %}
+		</div>
+		<input type="hidden" name="rating">
+		<label>{{ _("Would you recommend us?") }}
+			<select name="would_recommend" class="form-control"><option value=""></option><option>Yes</option><option>No</option></select></label>
+		<label>{{ _("Comments") }}<textarea name="comments" class="form-control" rows="2" maxlength="2000"></textarea></label>
+		<button class="btn btn-primary mt-2" type="submit">{{ _("Send Feedback") }}</button>
+	</form>
+	{% elif feedback %}
+	<div class="sdp-card"><h4>{{ _("Your rating") }}</h4><div class="sdp-stars sdp-stars--static">{% for i in range(1, 6) %}<span class="{{ 'on' if i <= feedback_stars else '' }}">★</span>{% endfor %}</div>{% if feedback.comments %}<p>{{ feedback.comments }}</p>{% endif %}</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+	const ticket = {{ ticket.name | tojson }};
+	const reply = document.getElementById("sdp-reply");
+	reply && reply.addEventListener("submit", (e) => {
+		e.preventDefault();
+		frappe.call({
+			method: "service_desk_pro.api.add_ticket_comment",
+			args: { ticket, message: reply.message.value },
+			freeze: true,
+			callback: () => window.location.reload(),
+		});
+	});
+	const fb = document.getElementById("sdp-feedback");
+	if (fb) {
+		const stars = fb.querySelectorAll(".sdp-stars button");
+		stars.forEach((b) =>
+			b.addEventListener("click", () => {
+				fb.rating.value = b.dataset.value;
+				stars.forEach((s) => s.classList.toggle("on", Number(s.dataset.value) <= Number(b.dataset.value)));
+			})
+		);
+		fb.addEventListener("submit", (e) => {
+			e.preventDefault();
+			if (!fb.rating.value) return frappe.msgprint(__("Please choose a rating."));
+			frappe.call({
+				method: "service_desk_pro.api.submit_feedback",
+				args: { ticket, rating: fb.rating.value, comments: fb.comments.value, would_recommend: fb.would_recommend.value },
+				freeze: true,
+				callback: () => window.location.reload(),
+			});
+		});
+	}
+})();
+</script>
+{% endblock %}

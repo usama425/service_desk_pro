@@ -1,0 +1,43 @@
+[project]
+name = "service_desk_pro"
+authors = [
+    { name = "Usama Abdullah", email = "uabdullah425@gmail.com" }
+]
+description = "Field service and AMC contract management on ERPNext: installed assets, service tickets with SLA timers and escalation, skill and territory based technician assignment, preventive visits from AMC contracts, spare parts issued from ERPNext stock and a customer portal"
+requires-python = ">=3.14"
+readme = "README.md"
+license = { file = "license.txt" }
+dynamic = ["version"]
+dependencies = [
+    # "frappe~=16.0.0" # Installed and managed by bench.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "service_desk_pro"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = [
+    "B017", "B018", "B023", "B904", "E101", "E402", "E501", "E741",
+    "F401", "F403", "F405", "F722", "W191", "RUF001", "RUF012",
+    # translations use positional placeholders ("{0}") and .format(), like Frappe itself
+    "UP030", "UP031", "UP032", "UP037", "UP040",
+]
+typing-modules = ["frappe.types.DF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true

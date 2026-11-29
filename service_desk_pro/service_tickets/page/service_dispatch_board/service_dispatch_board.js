@@ -113,7 +113,7 @@ service_desk.DispatchBoard = class DispatchBoard {
 					.join("")
 			: `<div class="sdp-empty">${__("No visits today")}</div>`;
 		return `<div class="sdp-lane">
-			<h5><a href="/desk/field-technician/${encodeURIComponent(t.name)}">${esc(t.technician_name)}</a>
+			<h5><a href="/app/field-technician/${encodeURIComponent(t.name)}">${esc(t.technician_name)}</a>
 				${t.status !== "Active" ? service_desk.pill(t.status) : `<span class="text-muted">${t.open_count}/${t.max_open}</span>`}</h5>
 			<div class="sdp-load ${load}"><span style="width:${pct}%"></span></div>
 			${t.tickets.map((k) => this.ticket_card(k, false)).join("") || `<div class="sdp-empty">${__("No open tickets")}</div>`}

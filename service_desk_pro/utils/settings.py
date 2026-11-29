@@ -28,7 +28,7 @@ def require_setting(fieldname: str, label: str):
 		frappe.throw(
 			_("Set {0} in {1} first.").format(
 				frappe.bold(_(label)),
-				'<a href="/desk/service-desk-settings">' + _("Service Desk Settings") + "</a>",
+				'<a href="/app/service-desk-settings">' + _("Service Desk Settings") + "</a>",
 			),
 			title=_("Setup Required"),
 		)

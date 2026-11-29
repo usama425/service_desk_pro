@@ -151,8 +151,8 @@ Use the branch that matches your bench:
 
 ```bash
 cd ~/frappe-bench
-bench get-app erpnext --branch version-16      # if not installed yet
-bench get-app https://github.com/usama425/service_desk_pro --branch version-16
+bench get-app erpnext --branch version-15      # if not installed yet
+bench get-app https://github.com/usama425/service_desk_pro --branch version-15
 
 bench --site your-site.local install-app erpnext service_desk_pro
 bench --site your-site.local migrate
@@ -183,7 +183,7 @@ On install, ServiceDesk Pro adds:
 3. Register the customer's equipment as **Installed Assets**.
 4. Sell an **AMC Contract**. Check the generated visit and billing plans, then submit.
 5. Customers raise requests at `/service-requests`. Invite their contact from the **Customer** form with **Field Service → Invite to Service Portal**. Staff can also log tickets in the desk.
-6. Watch the **Dispatch Board** (`/desk/service-dispatch-board`) and the **ServiceDesk Pro** workspace.
+6. Watch the **Dispatch Board** (`/app/service-dispatch-board`) and the **ServiceDesk Pro** workspace.
 
 ## SLA timers and escalation
 

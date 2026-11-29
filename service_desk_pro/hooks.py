@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "service_desk_pro",
 		"logo": "/assets/service_desk_pro/images/servicedesk-logo.svg",
 		"title": "ServiceDesk Pro",
-		"route": "/desk/servicedesk-pro",
+		"route": "/app/servicedesk-pro",
 		"has_permission": "service_desk_pro.utils.permissions.has_app_permission",
 	}
 ]

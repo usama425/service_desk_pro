@@ -139,7 +139,7 @@ def after_install():
 	grant_read_access()
 	setup_settings()
 	frappe.db.commit()
-	print(_("ServiceDesk Pro installed. Open /desk/servicedesk-pro to get started."))
+	print(_("ServiceDesk Pro installed. Open /app/servicedesk-pro to get started."))
 
 
 def after_migrate():

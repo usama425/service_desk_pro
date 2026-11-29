@@ -60,7 +60,7 @@ $(document).on("app_ready", function () {
 	if (!frappe.realtime || service_desk._listening) return;
 	service_desk._listening = true;
 	frappe.realtime.on("service_desk_alert", (data) => {
-		const link = data.doctype && data.name ? ` <a href="/desk/${frappe.router.slug(data.doctype)}/${encodeURIComponent(data.name)}">${__("Open")}</a>` : "";
+		const link = data.doctype && data.name ? ` <a href="/app/${frappe.router.slug(data.doctype)}/${encodeURIComponent(data.name)}">${__("Open")}</a>` : "";
 		frappe.show_alert({ message: frappe.utils.escape_html(data.subject) + link, indicator: "orange" }, 10);
 	});
 });

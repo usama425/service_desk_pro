@@ -137,16 +137,15 @@ def get_ticket_suggestions(ticket: str) -> dict:
 	techs = load_technicians(doc.territory)
 	ranked = rank_technicians(techs, skill, setting("assignment_strategy", "Best Match"))
 	ranked_names = {t["name"] for t in ranked}
-	excluded = []
-	for t in techs:
-		if t["name"] not in ranked_names:
-			excluded.append(
-				{
-					"name": t["name"],
-					"technician_name": t["technician_name"],
-					"reason": is_eligible(t, skill)[1],
-				}
-			)
+	excluded = [
+		{
+			"name": t["name"],
+			"technician_name": t["technician_name"],
+			"reason": is_eligible(t, skill)[1],
+		}
+		for t in techs
+		if t["name"] not in ranked_names
+	]
 	return {"required_skill": skill, "territory": doc.territory, "ranked": ranked, "excluded": excluded}
 
 

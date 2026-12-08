@@ -38,7 +38,7 @@ def users_with_role(role: str) -> list[str]:
 
 def notify(users, subject: str, message: str, doctype: str | None = None, name: str | None = None):
 	"""Notification Log entry plus an instant pop-up in the desk (see public/js/service_desk_pro.js)."""
-	users = sorted({u for u in users or [] if u and u not in ("Guest",)})
+	users = sorted({u for u in users or [] if u and u != "Guest"})
 	if not users:
 		return
 	try:

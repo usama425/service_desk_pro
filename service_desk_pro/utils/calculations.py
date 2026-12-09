@@ -210,7 +210,9 @@ def rank_technicians(
 			bits.append(f"rated {flt(tech.get('rating')):.1f}/5")
 		ranked.append({**tech, "score": round(score, 2), "reason": ", ".join(bits)})
 
-	last = lambda t: get_datetime(t.get("last_assigned_on")) if t.get("last_assigned_on") else never  # noqa: E731
+	def last(t):
+		return get_datetime(t.get("last_assigned_on")) if t.get("last_assigned_on") else never
+
 	if strategy == "Round Robin":
 		ranked.sort(key=lambda t: (last(t), t["name"]))
 	elif strategy == "Least Busy":

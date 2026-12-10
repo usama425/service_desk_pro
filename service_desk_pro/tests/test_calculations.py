@@ -2,7 +2,10 @@
 
 from datetime import date, datetime
 
-from frappe.tests.utils import FrappeTestCase
+try:
+	from frappe.tests import UnitTestCase
+except ImportError:  # Frappe 14 and 15
+	from frappe.tests.utils import FrappeTestCase as UnitTestCase
 
 from service_desk_pro.utils.calculations import (
 	add_business_hours,
@@ -26,7 +29,7 @@ SCHEDULE = make_schedule(
 )
 
 
-class TestBusinessHours(FrappeTestCase):
+class TestBusinessHours(UnitTestCase):
 	def test_rolls_over_the_weekend(self):
 		# Friday 17:00 + 2h -> Monday 10:00
 		self.assertEqual(add_business_hours("2026-11-06 17:00:00", 2, SCHEDULE), datetime(2026, 11, 9, 10, 0))
@@ -56,7 +59,7 @@ class TestBusinessHours(FrappeTestCase):
 		self.assertIsNone(make_schedule("09:00", "18:00", []))
 
 
-class TestSLA(FrappeTestCase):
+class TestSLA(UnitTestCase):
 	opened = "2026-11-09 09:00:00"  # Monday
 	deadline = "2026-11-10 09:00:00"  # 9 business hours later (Tuesday 09:00)
 
@@ -124,7 +127,7 @@ def tech(
 	}
 
 
-class TestAssignment(FrappeTestCase):
+class TestAssignment(UnitTestCase):
 	def test_filters_by_skill_territory_and_capacity(self):
 		techs = [
 			tech("no-skill", {"Electrical": 5}),
@@ -160,7 +163,7 @@ class TestAssignment(FrappeTestCase):
 		self.assertEqual([t["name"] for t in rank_technicians(techs, None, for_visit=True)], ["free"])
 
 
-class TestContracts(FrappeTestCase):
+class TestContracts(UnitTestCase):
 	def test_months_covered(self):
 		self.assertEqual(months_covered("2026-01-01", "2026-12-31"), 12)
 		self.assertEqual(months_covered("2026-01-15", "2027-01-14"), 12)

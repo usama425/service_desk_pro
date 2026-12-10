@@ -1,6 +1,6 @@
 """Pure-logic tests: no database needed."""
 
-from datetime import date, datetime
+from datetime import date, datetime, time, timedelta
 
 try:
 	from frappe.tests import UnitTestCase
@@ -14,12 +14,15 @@ from service_desk_pro.utils.calculations import (
 	can_transition,
 	decide_coverage,
 	discounted,
+	is_eligible,
+	is_working_day,
 	make_schedule,
 	months_covered,
 	next_priority,
 	pending_escalations,
 	rank_technicians,
 	sla_state,
+	to_minutes,
 	visit_dates,
 )
 
@@ -202,3 +205,34 @@ class TestContracts(UnitTestCase):
 		expired = decide_coverage("2026-06-02", "2026-06-01")
 		self.assertEqual((expired["coverage"], expired["parts_chargeable"]), ("Chargeable", True))
 		self.assertEqual(discounted(200, 15), 170)
+
+
+class TestDaysAndEligibility(UnitTestCase):
+	def test_to_minutes(self):
+		self.assertEqual(to_minutes("09:30"), 570)
+		self.assertEqual(to_minutes("09:30:59"), 570)
+		self.assertEqual(to_minutes(time(8, 15)), 495)
+		self.assertEqual(to_minutes(timedelta(hours=1)), 60)
+
+	def test_working_days(self):
+		schedule = {"weekdays": {0, 1, 2, 3, 4}, "holidays": {date(2026, 12, 25)}}
+		self.assertTrue(is_working_day(date(2026, 12, 24), schedule))
+		self.assertFalse(is_working_day(date(2026, 12, 25), schedule))
+		self.assertFalse(is_working_day(date(2026, 12, 26), schedule))  # Saturday
+
+	def test_eligibility(self):
+		tech = {
+			"active": 1,
+			"skills": {"HVAC": "Expert"},
+			"covers": True,
+			"open_count": 4,
+			"max_open": 5,
+			"day_load": 3,
+			"max_daily": 3,
+		}
+		self.assertEqual(is_eligible(tech, "HVAC"), (True, ""))
+		self.assertEqual(is_eligible({**tech, "active": 0}, None)[1], "not active")
+		self.assertEqual(is_eligible(tech, "Plumbing")[1], "lacks Plumbing")
+		self.assertEqual(is_eligible({**tech, "covers": False}, None)[1], "does not cover the territory")
+		self.assertEqual(is_eligible({**tech, "open_count": 5}, None)[1], "at ticket limit")
+		self.assertEqual(is_eligible(tech, None, for_visit=True)[1], "fully booked that day")

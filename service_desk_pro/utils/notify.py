@@ -20,10 +20,11 @@ def send_email(recipients, subject, template, args, reference=(None, None)) -> b
 			reference_doctype=reference[0],
 			reference_name=reference[1],
 		)
-		return True
 	except Exception:
 		frappe.log_error(title="ServiceDesk Pro: email failed")
 		return False
+	else:
+		return True
 
 
 def users_with_role(role: str) -> list[str]:
